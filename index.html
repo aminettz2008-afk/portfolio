@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prénom Nom – Portfolio</title>
+  <meta name="description" content="Portfolio de Prénom Nom.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="#accueil" class="logo">AT.</a>
+
+   
+
+    <nav>
+      <button class="menu-btn" aria-label="Ouvrir le menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#documents">CV</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button id="theme-toggle" aria-label="Changer de thème">🌙</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <p class="hero-tag">Bonjour, je suis Amine Tizi</p>
+      <h1>Amine Tizi</h1>
+      <p class="hero-text">Elève en BTS SIO.</p>
+      <a href="#projets" class="btn">Voir mes projets</a>
+      <a href="documents/cv.pdf" download="CV-Prenom-Nom.pdf" class="btn btn-outline">Télécharger mon CV</a>
+    </section>
+
+    <section id="projets" class="section">
+      <h2>Mes projets</h2>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="card-body">
+            <h3>Projet 1</h3>
+            <p>En cours.</p>
+            <a href="#" class="card-link">Voir le projet →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-body">
+            <h3>Projet 2</h3>
+            <p>En cours.</p>
+            <a href="#" class="card-link">Voir le projet →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-body">
+            <h3>Projet 3</h3>
+            <p>En cours.</p>
+    <!-- <p>Courte description : le problème, ton rôle, le résultat.</p> -->
+            <a href="#" class="card-link">Voir le projet →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="apropos" class="section">
+      <h2>À propos</h2>
+      <p class="about-text">Ayant obtenu un bac pro Cybersécurité, Informatique et réseau, électronique, je suis aujourd'hui en BTS SIO, afin de rejoindre la spécialité SLAM.</p>
+      <ul class="skills">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li>
+      </ul>
+    </section>
+
+    <section id="documents" class="section">
+      <h2>Mon CV et ma lettre de motivation</h2>
+
+      <div class="docs">
+        <div class="doc reveal">
+          <span class="doc-icon">📄</span>
+          <h3>Curriculum Vitae</h3>
+          <p>Mon parcours, mes compétences et mes expériences.</p>
+          <div class="doc-actions">
+            <a href="documents/cv.pdf" target="_blank" rel="noopener" class="btn">Voir</a>
+            <a href="documents/cv.pdf" download="CV-Prenom-Nom.pdf" class="btn btn-outline">Télécharger</a>
+          </div>
+        </div>
+
+        <div class="doc reveal">
+          <span class="doc-icon">✉️</span>
+          <h3>Lettre de motivation</h3>
+          <p>Ce qui me motive et ce que je peux apporter.</p>
+          <div class="doc-actions">
+            <a href="documents/lettre-motivation.pdf" target="_blank" rel="noopener" class="btn">Voir</a>
+            <a href="documents/lettre-motivation.pdf" download="Lettre-motivation-Prenom-Nom.pdf" class="btn btn-outline">Télécharger</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>Un projet ? Écris-moi :</p>
+      <a href="mailto:ton.email@exemple.com" class="btn">aminettz2008@gmail.com</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Amine Tizi</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

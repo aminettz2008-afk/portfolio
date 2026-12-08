@@ -1,0 +1,298 @@
+/* =========================================================
+   COULEURS : change seulement cette partie pour changer
+   toute l'apparence du site
+   ========================================================= */
+:root {
+  --bg: #faf7f2;                 /* fond de page (crème) */
+  --surface: #ffffff;            /* fond des cartes */
+  --text: #1c2b25;               /* texte principal */
+  --muted: #5f6f68;              /* texte secondaire */
+  --accent: #10b981;             /* couleur principale (émeraude) */
+  --accent-2: #0ea5e9;           /* 2e couleur pour les dégradés (bleu) */
+  --accent-soft: rgba(16, 185, 129, 0.12);  /* version très claire de l'accent */
+  --border: #e8e2d8;             /* bordures */
+  --shadow: 0 10px 30px rgba(28, 43, 37, 0.08);
+  --radius: 16px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --surface: #131c2e;
+  --text: #e8eef7;
+  --muted: #94a3b8;
+  --accent: #34d399;
+  --accent-2: #38bdf8;
+  --accent-soft: rgba(52, 211, 153, 0.14);
+  --border: #1f2a40;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background 0.3s, color 0.3s;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* ---------- En-tête ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 5%;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(12px);               /* effet verre dépoli */
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.4rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;                        /* le texte prend la couleur du dégradé */
+}
+
+.nav-links { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
+.nav-links a { font-weight: 500; color: var(--muted); transition: color 0.2s; }
+.nav-links a:hover { color: var(--accent); }
+
+.menu-btn { display: none; background: none; border: none; font-size: 1.6rem; color: var(--text); cursor: pointer; }
+
+#theme-toggle {
+  background: var(--accent-soft);
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+#theme-toggle:hover { transform: rotate(20deg) scale(1.1); }
+
+/* ---------- Barre de recherche ---------- */
+.search { position: relative; flex: 1; max-width: 300px; margin: 0 1rem; }
+
+.search input {
+  width: 100%;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-height: 260px;
+  overflow-y: auto;
+  z-index: 20;
+}
+.suggestions:empty { display: none; }
+.suggestions li { padding: 0.65rem 1.1rem; cursor: pointer; font-size: 0.92rem; }
+.suggestions li:hover { background: var(--accent-soft); color: var(--accent); }
+
+/* ---------- Accueil ---------- */
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 5%;
+  background:
+    radial-gradient(circle at 85% 20%, var(--accent-soft), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(14, 165, 233, 0.10), transparent 40%);
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 999px;
+}
+
+.hero h1 {
+  margin-top: 1rem;
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--text) 30%, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-text { color: var(--muted); max-width: 520px; margin: 1.2rem 0 2rem; font-size: 1.15rem; }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.85rem 1.8rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px var(--accent-soft);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(16, 185, 129, 0.3); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  box-shadow: none;
+}
+.btn-outline:hover { background: var(--accent-soft); box-shadow: none; }
+
+.hero .btn-outline { margin-top: 0.8rem; }
+
+/* ---------- Sections ---------- */
+.section { padding: 5rem 5%; max-width: 1100px; margin: 0 auto; }
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 2.2rem;
+  display: inline-block;
+  position: relative;
+}
+.section h2::after {                       /* petite barre colorée sous chaque titre */
+  content: "";
+  display: block;
+  width: 50%;
+  height: 4px;
+  margin-top: 0.4rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 4px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ---------- Cartes projets ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border-top: 4px solid var(--accent);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12); }
+.card img { width: 100%; height: 200px; object-fit: cover; }
+.card-body { padding: 1.6rem; }
+.card-body h3 { margin-bottom: 0.5rem; }
+.card-body p { color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem; }
+.card-link { color: var(--accent); font-weight: 600; }
+.card-link:hover { text-decoration: underline; }
+
+/* ---------- À propos ---------- */
+.about-text { max-width: 650px; color: var(--muted); font-size: 1.05rem; }
+
+.skills { display: flex; flex-wrap: wrap; gap: 0.7rem; list-style: none; margin-top: 1.8rem; }
+.skills li {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ---------- Documents (CV / lettre) ---------- */
+.docs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.doc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.2rem 2rem;
+  text-align: center;
+}
+.doc-icon { font-size: 2.6rem; }
+.doc h3 { margin: 0.8rem 0 0.4rem; }
+.doc p { color: var(--muted); margin-bottom: 1.4rem; font-size: 0.95rem; }
+.doc-actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- Contact ---------- */
+#contact { text-align: center; }
+#contact h2 { display: block; }
+#contact h2::after { margin-left: auto; margin-right: auto; }
+#contact p { color: var(--muted); margin-bottom: 1.5rem; }
+
+/* ---------- Pied de page ---------- */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+/* ---------- Animation au scroll ---------- */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.6s; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+  .menu-btn { display: block; }
+
+  .search { order: 3; flex-basis: 100%; max-width: none; margin: 0.8rem 0 0; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    padding: 1.5rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; }
+
+  .hero { min-height: 75vh; }
+}
