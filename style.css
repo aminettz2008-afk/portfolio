@@ -1,14 +1,12 @@
 /* =========================================================
-   COULEURS : change seulement cette partie pour changer
-   toute l'apparence du site
-   ========================================================= */
+   COULEURS du site ============================== */
 :root {
   --bg: #faf7f2;                 /* fond de page (crème) */
   --surface: #ffffff;            /* fond des cartes */
   --text: #1c2b25;               /* texte principal */
   --muted: #5f6f68;              /* texte secondaire */
-  --accent: #10b981;             /* couleur principale (émeraude) */
-  --accent-2: #0ea5e9;           /* 2e couleur pour les dégradés (bleu) */
+  --accent: #6710b9;             /* couleur principale */
+  --accent-2: #0ea5e9;           /* 2e couleur pour les dégradés */
   --accent-soft: rgba(16, 185, 129, 0.12);  /* version très claire de l'accent */
   --border: #e8e2d8;             /* bordures */
   --shadow: 0 10px 30px rgba(28, 43, 37, 0.08);
@@ -296,3 +294,57 @@ img { max-width: 100%; display: block; }
 
   .hero { min-height: 75vh; }
 }
+
+/* ---------- Accueil amélioré ---------- */
+.hero-tag { display: inline-flex; align-items: center; gap: 0.6rem; }
+
+.dot {                                   /* point vert qui pulse */
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 var(--accent); }
+  70%  { box-shadow: 0 0 0 10px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.hero h1 .nom {                          /* nom en dégradé */
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-role { font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 600; margin-top: 0.5rem; }
+#typing { color: var(--accent); }
+.cursor { color: var(--accent); animation: clignote 0.9s infinite; }
+@keyframes clignote { 50% { opacity: 0; } }
+
+.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero .btn-outline { margin-top: 0; }
+
+.stats { display: flex; gap: 2.5rem; flex-wrap: wrap; list-style: none; margin-top: 3rem; }
+.stats li { display: flex; flex-direction: column; }
+.stats strong { font-size: 2.2rem; line-height: 1; color: var(--accent); }
+.stats span { color: var(--muted); font-size: 0.85rem; }
+
+.scroll-down {
+  margin-top: 2rem;
+  font-size: 1.6rem;
+  color: var(--accent);
+  animation: rebond 1.6s infinite;
+}
+@keyframes rebond { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+
+/* Apparition en cascade au chargement */
+.hero > * { opacity: 0; animation: entree 0.7s forwards; }
+.hero > *:nth-child(1) { animation-delay: 0.1s; }
+.hero > *:nth-child(2) { animation-delay: 0.25s; }
+.hero > *:nth-child(3) { animation-delay: 0.4s; }
+.hero > *:nth-child(4) { animation-delay: 0.55s; }
+.hero > *:nth-child(5) { animation-delay: 0.7s; }
+.hero > *:nth-child(6) { animation-delay: 0.85s; }
+.hero > *:nth-child(7) { animation-delay: 1s; }
+@keyframes entree { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: none; } }
